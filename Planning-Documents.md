@@ -6,9 +6,8 @@ Table of Contents
 3. [Topic subtitle](#Topic-subtitle-2)
 
 
-
-**# Toolbox MVP Document**
-**## Overview**
+# Toolbox MVP Document
+## Overview
 The Unified Workflow is creating a toolbox of standalone tools that can be applied to common technical challenges faced in the implementation of any numerical weather prediction workflow. These tools will be Python-based and will follow modern best practices to determine design and interoperability. Taking this approach, the team will be able to deliver tools on a semi-regular cadence in an effort to add value for UFS Apps as early as possible in the development cycle.
 
 ## Users
@@ -36,3 +35,4 @@ General requirements for all tool are as follows. Specific requirements for each
 * Tools must interact with a variety of methods of configuration, including global environment variables from the user's shell.
 * Each tool fails, as necessary, with informative user feedback, and exits with 0 exit status when successful.
 * Each tool performs appropriate logging at various levels – debug, log, quiet, etc.
+
