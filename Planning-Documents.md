@@ -36,3 +36,16 @@ General requirements for all tool are as follows. Specific requirements for each
 * Each tool fails, as necessary, with informative user feedback, and exits with 0 exit status when successful.
 * Each tool performs appropriate logging at various levels – debug, log, quiet, etc.
 
+## The Tools
+* Model configuration management
+  * These tools will give users the ability to treat configuration files as templates (using Jinja2-type templating) or in the case of dictable (stored in key/value pairs) configuration files, take full control over the key/value contents by providing any key/value pair to update, add, or remove settings to meet their needs.
+  * The existing UFS Weather Model configuration files are summarized here: [UFS Weather Model Configuration File Types](https://confluence-epic.woc.noaa.gov/display/UW/UFS+Weather+Model+Configuration+File+Types?src=contextnavpagetreemode).
+  * Benefits
+    * Apps can source configuration files directly from the UFS Weather model regression tests, reducing the overhead with maintaining copies in App code
+    * All configuration settings can be stored in a single language (YAML is the standard), reducing need for users to learn which syntax to use for which type of configuration data.
+* Schema tool for configuration validation
+  * This tool will provide the basic infrastructure for using the 3rd-party Schema package to validate that a given configuration file meets the needs of a given Schema-enabled tool. For a component to be Schema-enabled, it will need to provide it's requirements for each of its configuration options in a Python data file that defines acceptable entries, data types, bounds checking, etc.
+  * Benefits
+    * Users can perform cheap sanity checks to see whether their configuration file should work with the tool that is being configured
+    * When applied to the model configuration files, no model compilation would be required, and no HPC resources would be required.
+    * Unifies the approach for validating the configuration of any tool in the UW Toolbox.
