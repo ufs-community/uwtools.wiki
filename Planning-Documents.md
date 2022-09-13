@@ -35,4 +35,4 @@ General requirements for all tool are as follows. Specific requirements for each
 * Each tool is thoroughly tested by unit and functional tests.
 * Tools must interact with a variety of methods of configuration, including global environment variables from the user's shell.
 * Each tool fails, as necessary, with informative user feedback, and exits with 0 exit status when successful.
-    * Each tool performs appropriate logging at various levels – debug, log, quiet, etc.
+* Each tool performs appropriate logging at various levels – debug, log, quiet, etc.
