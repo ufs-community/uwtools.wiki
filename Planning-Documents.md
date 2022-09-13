@@ -67,7 +67,7 @@ General requirements for all tool are as follows. Specific requirements for each
     * Reduced overhead in learning nuances of different workflow engines.
     * Ease of switching between workflow engines for the same App (often required in R2O transition)
 * Run scripts
-  * This set of tools unifies the way in which each app runs a given UFS component (weather model, GSI, pre-processing, etc.). , these . 
+  * This set of tools unifies the way in which each app runs a given UFS component (weather model, GSI, pre-processing, etc.). 
   * Should be designed around the concepts of strict, contractual interfaces and flexible configuration.
   * Benefits
     * Can be replaced one-by-one without impact to existing workflows (requires an appropriate user interface, and following the NCO-required J-Jobs/ex-script relationships)
