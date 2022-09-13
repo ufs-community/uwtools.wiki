@@ -90,9 +90,9 @@ The tools that follow this design will attempt to standardize the command line a
 * -o, -output to describe the path to the output file
 * -c, -config to indicate path(s) to an input config file
 * -s, -schema to describe any additional validation or defaults file
-* --dry-run to write the result to standard out. do not write to output.
-* config.[key]=value positional arguments to specify command-line arguments that should be wrapped into the Configuration Object.
-* -h, help.
+* --dry-run to write the result to standard out. do not write to output
+* config.[key]=value positional arguments to specify command-line arguments that should be wrapped into the Configuration Object
+* -h, help
 
 # Goals and Milestones
 ## PI 6 (Mid Sep - Mid Nov 2023)
