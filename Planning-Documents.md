@@ -83,7 +83,7 @@ Once the user provides the desired Configuration Object and optional "base" file
 
 ![Template Tool - Generic Tool Design](https://user-images.githubusercontent.com/75045865/189931243-b2687ef2-dd85-4206-87b7-7596fa7a414c.png)
 
-## User Interface
+### User Interface
 The tools that follow this design will attempt to standardize the command line arguments. They will almost always need these common arguments:
 
 * -i, -input to describe the input template or base file
