@@ -14,3 +14,18 @@ The Unified Workflow is creating a toolbox of standalone tools that can be appli
 ## Users
 * UFS Apps Teams: global_workflow, SRW, HAFS, UFS Weather Model
 * UW Team
+
+## The UW Toolbox
+The tools that the UW Team plans to prioritize over the next several PIs aim to simplify and unify the approach to the general problems (listed below) faced by users of NWP systems. Here are a few of high-level requirements of such a tool box.
+
+### Requirements
+General requirements for all tool are as follows. Specific requirements for each tool are specified in the next section.
+
+* Each tool has its own user interface.
+* Each tool follows Python standards and design best practices for object-oriented coding. This includes, but is not limited to
+  * PEP-8 standards as checked by pylint
+  * DRY Principle
+  * Separation of Concerns
+  * Composition Over Inheritance
+  * YAGNI
+  * SOLID
