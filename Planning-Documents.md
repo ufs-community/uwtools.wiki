@@ -94,15 +94,15 @@ The tools that follow this design will attempt to standardize the command line a
 * config.[key]=value positional arguments to specify command-line arguments that should be wrapped into the Configuration Object
 * -h, help
 
-# Goals and Milestones
-## PI 6 (Mid Sep - Mid Nov 2023)
+## Goals and Milestones
+### PI 6 (Mid Sep - Mid Nov 2023)
 * Complete development on Stage II model configuration management tool
 * Add UI to batch job card creator and file mover
 * Complete development for file mover classes to include interfaces for URL, S3 buckets, and HPSS
 * Add data location definitions for use with file mover 
 * Prepare model configuration management tool for release
 
-## PI 7 (Mid Jan - Mid Mar 2023)
+### PI 7 (Mid Jan - Mid Mar 2023)
 * Begin work on validation framework
 * Begin work on workflow definition creation
 * Release tools for model configuration management, file mover, and batch job creator
