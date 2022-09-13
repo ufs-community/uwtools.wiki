@@ -29,3 +29,10 @@ General requirements for all tool are as follows. Specific requirements for each
   * Composition Over Inheritance
   * YAGNI
   * SOLID
+* Each tool can be called as a utility from existing bash and Python scripts in workflows.
+* Only approved 3rd-party libraries will be adopted, and must be installable via pip (for NCO use)
+* Documentation should be included with each tool. 
+* Each tool is thoroughly tested by unit and functional tests.
+* Tools must interact with a variety of methods of configuration, including global environment variables from the user's shell.
+* Each tool fails, as necessary, with informative user feedback, and exits with 0 exit status when successful.
+    * Each tool performs appropriate logging at various levels – debug, log, quiet, etc.
