@@ -99,11 +99,11 @@ The tools that follow this design will attempt to standardize the command line a
 * Complete development on Stage II model configuration management tool
 * Add UI to batch job card creator and file mover
 * Complete development for file mover classes to include interfaces for URL, S3 buckets, and HPSS
-* Add data location definitions for use with file mover. 
-* Prepare model configuration management tool for release.
+* Add data location definitions for use with file mover 
+* Prepare model configuration management tool for release
 
 ## PI 7 (Mid Jan - Mid Mar 2023)
 * Begin work on validation framework
 * Begin work on workflow definition creation
-* Release tools for model configuration management, file mover, and batch job creator.
+* Release tools for model configuration management, file mover, and batch job creator
 * Incorporate tools into UFS Weather Model and Short Range Weather App
