@@ -49,3 +49,15 @@ General requirements for all tool are as follows. Specific requirements for each
     * Users can perform cheap sanity checks to see whether their configuration file should work with the tool that is being configured
     * When applied to the model configuration files, no model compilation would be required, and no HPC resources would be required.
     * Unifies the approach for validating the configuration of any tool in the UW Toolbox.
+* Batch job card creation
+  * This tool enables a user to generate a job card as configured by the Application system.
+  * Benefits
+    * Users of Rocoto-based systems can readily provide "sandbox" cases to colleagues for easier debugging, along with a job submission script identical to settings used by Rocoto. 
+    * Provides a unified approach to build these files for Apps that do not use Rocoto.
+* Data ingest
+  * Along with a file mover that knows how to move files between various common data archives (disk, HPSS, NODD, cloud storage, FTP, etc.), this tool will interface to a database (not necessarily relational) of the known file locations for data needed by UFS Applications.
+  * Benefits
+    * Unifies the language around how external data is retrieved
+    * Unifying the knowledge base of common datasets reduces the maintenance.
+    * Testing data retrieval can be decoupled from workflow tests, reducing HPC resources needed to test end-to-end applications.
+    * Decouples dataset definition from tooling for easier user interactions.
