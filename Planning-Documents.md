@@ -61,3 +61,15 @@ General requirements for all tool are as follows. Specific requirements for each
     * Unifying the knowledge base of common datasets reduces the maintenance.
     * Testing data retrieval can be decoupled from workflow tests, reducing HPC resources needed to test end-to-end applications.
     * Decouples dataset definition from tooling for easier user interactions.
+* Workflow definition creation
+  * Several workflow engines are used among the UFS Apps (ecFlow, Rocoto, and cylc), each communicating data related to user account settings, platform settings, resource requirements, and task dependencies in different languages. This tool will interface a common definition of such information (YAML is standard) into the necessary files for running a workflow with the desired engine.
+  * Benefits
+    * Reduced overhead in learning nuances of different workflow engines.
+    * Ease of switching between workflow engines for the same App (often required in R2O transition)
+* Run scripts
+  * This set of tools unifies the way in which each app runs a given UFS component (weather model, GSI, pre-processing, etc.). , these . 
+  * Should be designed around the concepts of strict, contractual interfaces and flexible configuration.
+  * Benefits
+    * Can be replaced one-by-one without impact to existing workflows (requires an appropriate user interface, and following the NCO-required J-Jobs/ex-script relationships)
+    * Unification of run scripts (in addition to unification of configuration) provides the same look and feel throughout all UFS Apps.
+    * Provides a foundation for interchangeable parts when coupled with the standardization of component configuration.
