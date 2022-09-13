@@ -36,7 +36,7 @@ General requirements for all tool are as follows. Specific requirements for each
 * Each tool fails, as necessary, with informative user feedback, and exits with 0 exit status when successful.
 * Each tool performs appropriate logging at various levels – debug, log, quiet, etc.
 
-## The Tools
+### The Tools
 * Model configuration management
   * These tools will give users the ability to treat configuration files as templates (using Jinja2-type templating) or in the case of dictable (stored in key/value pairs) configuration files, take full control over the key/value contents by providing any key/value pair to update, add, or remove settings to meet their needs.
   * The existing UFS Weather Model configuration files are summarized here: [UFS Weather Model Configuration File Types](https://confluence-epic.woc.noaa.gov/display/UW/UFS+Weather+Model+Configuration+File+Types?src=contextnavpagetreemode).
