@@ -5,4 +5,4 @@
   * Stage 1 
   * Stage 2 
 
-Project Charter 
+[Project Charter](https://github.com/ufs-community/workflow-tools/wiki/Project-Charter)
