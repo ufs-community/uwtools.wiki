@@ -1,6 +1,6 @@
-#Welcome to the Planning Documents for the workflow-tools wiki!
+# Welcome to the Planning Documents for the workflow-tools wiki!
 
-Table of Contents
+## Table of Contents
 1. [Toolbox MVP Document](#Toolbox-MVP-Document)
 2. [Topic subtitle](#Topic-subtitle-1)
 3. [Topic subtitle](#Topic-subtitle-2)
