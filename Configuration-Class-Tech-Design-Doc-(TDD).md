@@ -44,7 +44,7 @@ parse_include()
 
 ## YAMLConfig Class
 ### Constructor
-  **The __init__ method**
+**The `__init__` method**
   The constructor should invoke the __init__ method of the Config class. It should also load the YAML file and update its own dict contents (i.e., call self.update()).
 
 ### Instance Attributes
@@ -60,8 +60,8 @@ dump_file(output_path)
 Resource Files have an additional double-colon notation that indicates the section is plain text CSV section, but it can be parsed as YAML. Here, override the dump_file to call format_output first. Override the Constructor to manage parsing those CSV sections.
 As a first pass, let's see how configuring this file type works as a plain YAML file. 
 ### Constructor
-     **The __init__ method**
-     The constructor should invoke the __init__ method of the Config class. It should also load the YAML file, handle the CSV sections, and update its own dict contents (i.e., call self.update()).
+**The `__init__` method**
+  The constructor should invoke the __init__ method of the Config class. It should also load the YAML file, handle the CSV sections, and update its own dict contents (i.e., call self.update()).
 ### Instance Attributes
 Nothing additional. 
 ### Methods
@@ -76,8 +76,8 @@ csv_handler()
 Field tables generally contain information that could be stored in YAML format. This class will exist only to write out field_table format given that its configuration has been set by a YAML file. There will be no attempt to write a field_table parser, so the YAML load() method should be sufficient to load the configuration object.
 
 ### Constructor
-     **The __init__ method** 
-     The constructor should invoke the __init__ method of the Config class. It should also load the YAML file and update its own dict contents (i.e., call self.update()).
+**The `__init__` method**
+  The constructor should invoke the __init__ method of the Config class. It should also load the YAML file and update its own dict contents (i.e., call self.update()).
 
 ### Instance Attributes
 Nothing additional. 
@@ -90,8 +90,8 @@ Given the Config dict contents, create the unique output format required by a fi
 
 ## F90Config Class
 ### Constructor
-     **The __init__ method**
-     The constructor should invoke the __init__ method of the Config class. It should also load the F90 namelist file and update its own dict contents (i.e., call self.update()).
+**The `__init__` method**
+  The constructor should invoke the __init__ method of the Config class. It should also load the F90 namelist file and update its own dict contents (i.e., call self.update()).
 ### Instance Attributes
 Nothing additional. 
 ## Methods
@@ -102,11 +102,11 @@ dump_file(output_path)
 
 ## INIConfig Class
 ### Constructor
-     **The __init__ method**
-     The constructor should invoke the __init__ method of the Config class. It should also load the INI file and update its own dict contents (i.e., call self.update()).
-     **User provided parameters** 
-     Optional: 
-     space_around_delimiters - bool to be used in the dump_file method. True for INI, False for bash. Default True.
+**The `__init__` method**
+  The constructor should invoke the __init__ method of the Config class. It should also load the INI file and update its own dict contents (i.e., call self.update()).
+**User provided parameters** 
+  Optional: 
+    space_around_delimiters - bool to be used in the dump_file method. True for INI, False for bash. Default True.
 ### Instance Attributes
 Nothing additional. 
 ### Methods
