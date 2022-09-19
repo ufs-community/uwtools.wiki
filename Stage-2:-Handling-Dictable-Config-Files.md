@@ -8,48 +8,48 @@ Here is an overview of the use of the files that will be targeted for this set o
   * This format allows for named sections of key/value pairs, translating to a 2 tiered dict of dicts in Python.
   * Requires the 3rd party library f90nml to ingest the files.
   * Basic example:
-```
-&salad
-  base = kale
-  vegetable = tomatoes, cucumbers
-  dressing = balsamic
-&dessert
-  type = cake
-  flavor = chocolate
-```
+    ```
+    &salad
+      base = kale
+      vegetable = tomatoes, cucumbers
+      dressing = balsamic
+    &dessert
+      type = cake
+      flavor = chocolate
+    ```
 
 * YAML Files
   * Workflows typically leverage this type of configuration file since it provides a human-readable, easy syntax option for configuring multiple components, platforms, user settings, etc in a single data structure. 
   * There is no limit to the depth of the dict data structure that results from this use case. 
   * Requires the 3rd party library pyyaml to ingest the files.
   * Basic example:
-```
-salad:
-  base: kale
-  vegetable:
-    - tomatoes
-    - cucumbers
-  dressing: balsamic
-dessert:
-  type: cake
-  flavor: chocolate
-```
+    ```
+    salad:
+      base: kale
+      vegetable:
+        - tomatoes
+        - cucumbers
+      dressing: balsamic
+    dessert:
+      type: cake
+      flavor: chocolate
+    ```
 
 * INI Files
   * Some workflows use this file format since it provides bash-like syntax and enables sections for high-level organization
   * This format allows for named sections of key/value pairs, translating to a 2 tiered dict of dicts in Python.
   * Parsed by the Python standard library configparser
   * Basic example:
-```
-[salad]
-base = kale
-vegetable = tomatoes, cucumbers
-dressing = balsamic
+    ```
+    [salad]
+    base = kale
+    vegetable = tomatoes, cucumbers
+    dressing = balsamic
  
-[dessert]
-type = cake
-flavor = chocolate
-```
+    [dessert]
+    type = cake
+    flavor = chocolate
+    ```
 
 * Bash Files
   * Some workflows use this file format since they are written primarily in bash
@@ -57,35 +57,37 @@ flavor = chocolate
   * One major downside to this file type is the lack of sections, resulting in a proliferation of variables that are labeled for their use
   * Parsed by the Python standard library configparser
   * Basic example:
-```
-salad_base=kale
-salad_vegetable=tomatoes,cucumbers
-salad_dressing=balsamic
+    ```
+    salad_base=kale
+    salad_vegetable=tomatoes,cucumbers
+    salad_dressing=balsamic
  
  
-dessert_type=cake
-dessert_flavor=chocolate
-```
+    dessert_type=cake
+    dessert_flavor=chocolate
+    ```
 
 * JSON Files
   * This file may not be leveraged in the UFS, but is a standard file type, so will be included here for reference and completeness.
   * It is very similar to YAML files, but with a more Python dictionary feel.
   * Parsed by the Python standard library json
   * Basic example:
-```
-{ 	"salad": {
- 		"base": "kale",
- 		"vegetable": [
- 			"tomatoes",
- 			"cucumbers"
- 		],
- 		"dressing": "balsamic" 	},
- 	"dessert": {
- 		"type": "cake",
- 		"flavor": "chocolate"
- 	}
-}
-```
+    ```
+    { 	    
+            "salad": {
+ 	    	    "base": "kale",
+ 	    	    "vegetable": [
+ 	    		    "tomatoes",
+ 	    		    "cucumbers"
+ 	    	    ],
+ 	    	    "dressing": "balsamic"
+ 	    },
+ 	    "dessert": {
+ 		    "type": "cake",
+ 		    "flavor": "chocolate"
+ 	    }
+    }
+    ```
 
 ### Description
 
