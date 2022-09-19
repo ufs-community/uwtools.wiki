@@ -14,6 +14,7 @@ The diag_table is described [here](https://ufs-weather-model.readthedocs.io/en/u
 * The diag_table is a plain text file that lists files and fields, and the frequency of output
 * The diag_table contains the "base date" used by the model
 * None of the lines in the diag_table can span multiple lines
+
 The files contain a 2-line header:
 * Line 1: An arbitrary string that describes the experiment. It cannot contain spaces.
 * Line 2: The base date of the experiment
