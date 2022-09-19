@@ -16,11 +16,11 @@ The UML diagram shows the inheritance tree for various types of configuration fi
 
 ## Config Class
 ### Constructor
-     **User provided parameters**
-     Required:
-          config_path - a path to a configuration file
-     **The __init__ method**
-     The constructor should set the config_path instance variable.
+  **User provided parameters**
+  Required:
+       config_path - a path to a configuration file
+  **The __init__ method**
+  The constructor should set the config_path instance variable.
 
 ### Additional Features
 Many in the community have expressed a desire to have "dot notation" to more easily call dictionary keys as attributes. This should likely be instantiated in the Config class, if we decide we need it at all. We have seen that overriding the __get_attr__  provides that feature, however we may want to explore using the [types.SimpleNamespace](https://docs.python.org/3/library/types.html#types.SimpleNamespace) from the standard library as an additional base class for a more robust solution. 
