@@ -50,3 +50,21 @@ For example, an entry in a field_table looks like:
                      "units", "kg/kg"
                      "profile_type", "fixed", "surface_value=3.e-6" /
 ```
+
+This could be managed with YAML like so:
+```
+sphum:
+  longname: specific humidity
+  units: kg/kg
+  profile_type:
+    fixed:
+      surface_value: 3.e-6
+```
+
+Examples of existing management:
+* SRW maintains one file for each CCPP suite. No modifications are needed for these files.
+* global_workflow maintains several field_tables specific to physics suites. No modifications are needed for these files.
+* HAFS has two templates specific to their use cases (global nest or regional). No modifications are needed for these files.
+* weather-model RT maintains several files for the specific tests in the suite.
+
+Recommendation for unified management: Use YAML as a dictable and let a tool do the formatting.
