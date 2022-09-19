@@ -22,7 +22,7 @@ The UML diagram shows the inheritance tree for various types of configuration fi
 
     config_path - a path to a configuration file
 
-**The __init__ method**
+**The '__init__ 'method**
 
   The constructor should set the config_path instance variable.
 
