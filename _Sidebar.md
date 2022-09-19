@@ -1,4 +1,4 @@
-## [Planning Documents](https://github.com/ufs-community/workflow-tools/wiki/Planning-Documents)
+## Planning Documents
 * [Toolbox MVP](https://github.com/ufs-community/workflow-tools/wiki/Toolbox-MVP)
 * [Component Configuration Management - UFS Weather Model](https://github.com/ufs-community/workflow-tools/wiki/Component-Configuration-Management---UFS-Weather-Model)
   * [Configuration Class Tech Design Documents](https://github.com/ufs-community/workflow-tools/wiki/Configuration-Class-Tech-Design-Doc-(TDD))
