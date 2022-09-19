@@ -38,8 +38,8 @@ Optional arguments:
 
     configure_obj – a dictionary containing the variables required by the template. When none is provided, use environment variables.
 
-#### The __init__ method
-The __init__ method will determine to load the template depending on whether a path or string was provided. It will proceed to load the provided template, validate it against the provide Config object, and attempt to render the template. During the course of these actions, it should also set all the appropriate instance variables in the UML diagram above. 
+#### The `__init__` method
+The `__init__` method will determine to load the template depending on whether a path or string was provided. It will proceed to load the provided template, validate it against the provide Config object, and attempt to render the template. During the course of these actions, it should also set all the appropriate instance variables in the UML diagram above. 
 
 It is up to the caller to choose when and where to write the resulting template to a file.
 
@@ -48,8 +48,11 @@ undeclared_variables – an attribute method that scrapes all undeclared variabl
 
 ### Methods
 load_file – a wrapper around the jinja2 file loader
+
 load_string – a wrapper around the jinja2 string loader
+
 dump_file – writes the rendered template to a specified file path
+
 validate_config – compares the configure_obj to the undeclared_variables, and provides useful feedback to user when required variables are not provided (specifically, the list of variables needed)
 
 ### User Interface
