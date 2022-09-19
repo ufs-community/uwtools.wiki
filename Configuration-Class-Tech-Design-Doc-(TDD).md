@@ -116,4 +116,4 @@ dump_file(output_path)
      Call the configparse dump function, writing to the output_path provided by the caller using the space_around_delimiters argument keyword argument.
 
 ## Usage Examples
-The caller will need to know which type of config file they have before starting creating a Config object so that they can create the correct one.
+The caller will need to know which type of config file it has before starting creating a Config object so that it can create the correct one.
