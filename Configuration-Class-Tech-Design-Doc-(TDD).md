@@ -22,13 +22,13 @@ The UML diagram shows the inheritance tree for various types of configuration fi
      **The __init__ method**
      The constructor should set the config_path instance variable.
 
-## Additional Features
+### Additional Features
 Many in the community have expressed a desire to have "dot notation" to more easily call dictionary keys as attributes. This should likely be instantiated in the Config class, if we decide we need it at all. We have seen that overriding the __get_attr__  provides that feature, however we may want to explore using the [types.SimpleNamespace](https://docs.python.org/3/library/types.html#types.SimpleNamespace) from the standard library as an additional base class for a more robust solution. 
 
-## Instance Attributes
+### Instance Attributes
 config_path as described above.
 
-## Methods
+### Methods
 replace_templates()
      This method will be used as a method by which any Config object can cycle through its key/value pairs recursively, replacing Jinja2 templates as necessary. This is a placeholder until more details are fleshed out in work scheduled for PI6.
 load()
@@ -38,29 +38,29 @@ dump_file(output_path)
 parse_include()
      Borrowing from pyyaml, traverse the dict to treat the !INCLUDE  tag just the same as it would be treated in YAML. This is left for further exploration and design in PI6, and applies to any non-YAML config file types, so putting it in the base class for now.
 
-# YAMLConfig Class
-## Constructor
+## YAMLConfig Class
+### Constructor
      **The __init__ method**
      The constructor should invoke the __init__ method of the Config class. It should also load the YAML file and update its own dict contents (i.e., call self.update()).
 
-## Instance Attributes
+### Instance Attributes
 Nothing additional. 
 
-## Methods
+### Methods
 load()
      Call the YAML load function. Return the resulting dict.
 dump_file(output_path)
      Call the YAML dump function, writing to the output_path provided by the caller.
 
-# ResourceFileConfig Class
+## ResourceFileConfig Class
 Resource Files have an additional double-colon notation that indicates the section is plain text CSV section, but it can be parsed as YAML. Here, override the dump_file to call format_output first. Override the Constructor to manage parsing those CSV sections.
 As a first pass, let's see how configuring this file type works as a plain YAML file. 
-## Constructor
+### Constructor
      **The __init__ method**
      The constructor should invoke the __init__ method of the Config class. It should also load the YAML file, handle the CSV sections, and update its own dict contents (i.e., call self.update()).
-## Instance Attributes
+### Instance Attributes
 Nothing additional. 
-## Methods
+### Methods
 dump_file(output_path)
      Call the YAML dump function, writing to the output_path provided by the caller.
 format_output()
@@ -68,27 +68,27 @@ format_output()
 csv_handler()
      Find and replace any of the Config dict entries that contain the CSV sections of the input file. Add some sort of the flag to the Config dict to indicate this should be a CSV section upon output.
 
-# FieldTableConfig Class
+## FieldTableConfig Class
 Field tables generally contain information that could be stored in YAML format. This class will exist only to write out field_table format given that its configuration has been set by a YAML file. There will be no attempt to write a field_table parser, so the YAML load() method should be sufficient to load the configuration object.
 
-## Constructor
+### Constructor
      **The __init__ method** 
      The constructor should invoke the __init__ method of the Config class. It should also load the YAML file and update its own dict contents (i.e., call self.update()).
 
-## Instance Attributes
+### Instance Attributes
 Nothing additional. 
 
-## Methods
+### Methods
 dump_file(output_path)
 Call the generic python write function to write the formatted output.
 format_output()
 Given the Config dict contents, create the unique output format required by a field_table, documented [here](https://ufs-weather-model.readthedocs.io/en/ufs-v1.0.0/InputsOutputs.html#field-table-file).
 
-# F90Config Class
-## Constructor
+## F90Config Class
+### Constructor
      **The __init__ method**
      The constructor should invoke the __init__ method of the Config class. It should also load the F90 namelist file and update its own dict contents (i.e., call self.update()).
-## Instance Attributes
+### Instance Attributes
 Nothing additional. 
 ## Methods
 load()
@@ -96,20 +96,20 @@ load()
 dump_file(output_path)
      Call the f90nml dump function, writing to the output_path provided by the caller.
 
-# INIConfig Class
-## Constructor
+## INIConfig Class
+### Constructor
      **The __init__ method**
      The constructor should invoke the __init__ method of the Config class. It should also load the INI file and update its own dict contents (i.e., call self.update()).
      **User provided parameters** 
      Optional: 
      space_around_delimiters - bool to be used in the dump_file method. True for INI, False for bash. Default True.
-## Instance Attributes
+### Instance Attributes
 Nothing additional. 
-## Methods
+### Methods
 load()
      Call the configparse load function. Parse all !INCLUDE tags. Return the resulting dict.
 dump_file(output_path)
      Call the configparse dump function, writing to the output_path provided by the caller using the space_around_delimiters argument keyword argument.
 
-# Usage Examples
+## Usage Examples
 The caller will need to know which type of config file they have before starting creating a Config object so that they can create the correct one.
