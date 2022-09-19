@@ -16,15 +16,19 @@ The diag_table is described [here](https://ufs-weather-model.readthedocs.io/en/u
 * None of the lines in the diag_table can span multiple lines
 
 The files contain a 2-line header:
+
 * Line 1: An arbitrary string that describes the experiment. It cannot contain spaces.
 * Line 2: The base date of the experiment
   * Must the same or earlier than the model start time
   * 6 integers separated by spaces
+
 Examples of existing management:
+
 * SRW maintains one file for each CCPP suite and fills in the header at run time using Jinja2 templates
 * global_workflow maintains several use-case-specific diag_tables, then uses the cat  utility in bash to add the header at run time.
 * HAFS has two templates specific to their use cases (global nest or regional), and uses atparse to template the date and the output interval.
 * weather-model RT maintains several files for the specific tests in the suite.
+
 Recommendation for unified management: Jinja2 Templates housed in RT, filled by same tool in Apps.
 
 ## field_table
