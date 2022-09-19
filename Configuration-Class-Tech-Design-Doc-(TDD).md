@@ -40,8 +40,8 @@ parse_include()
 
 ## YAMLConfig Class
 ### Constructor
-     **The __init__ method**
-     The constructor should invoke the __init__ method of the Config class. It should also load the YAML file and update its own dict contents (i.e., call self.update()).
+  **The __init__ method**
+  The constructor should invoke the __init__ method of the Config class. It should also load the YAML file and update its own dict contents (i.e., call self.update()).
 
 ### Instance Attributes
 Nothing additional. 
