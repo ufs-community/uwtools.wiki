@@ -6,6 +6,7 @@ The [NOAA Air Quality Model](https://nomads.ncep.noaa.gov/txt_descriptions/AQM_d
 * There are sections of the file that use a double colon (::) syntax to start a section that contains CSV data. These sections all seem to contain the same data type/structure.
 * The double colon sections will require special handling to parse.
 * Truthy values are pyyaml compliant, but may need to be converted back to lowercase strings when writing to file (need to check fortran code).
+
 Recommendation for unified management: Use YAML as a dictable and let a tool do the formatting. Use "base" from RT suite.
 
 ## diag_table
