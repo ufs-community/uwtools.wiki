@@ -37,9 +37,9 @@ The field_table file is described [here](https://ufs-weather-model.readthedocs.i
 The format from the link above: 
 
 > The first line of an entry should consist of three quoted strings:The first quoted string will tell the field manager what type of field it is. The string “TRACER” is used to declare a field entry.The second quoted string will tell the field manager which model the field is being applied to. The supported type at present is “atmos_mod” for the atmosphere model.The third quoted string should be a unique tracer name that the model will recognize.
-
+>
 > The second and following lines are called methods. These lines can consist of two or three quoted strings. The first string will be an identifier that the querying module will ask for. The second string will be a name that the querying module can use to set up values for the module. The third string, if present, can supply parameters to the calling module that can be parsed and used to further modify values.
-
+>
 > An entry is ended with a forward slash (/) as the final character in a row. Comments can be inserted in the field table by having a hash symbol (#) as the first character in the line.
 
 For example, an entry in a field_table looks like:
@@ -68,3 +68,109 @@ Examples of existing management:
 * weather-model RT maintains several files for the specific tests in the suite.
 
 Recommendation for unified management: Use YAML as a dictable and let a tool do the formatting.
+
+## GOCART Resource Files
+* Same general format as AQM files. Some formatting observations:
+* Can be parsed with pyyaml
+* The double-colon-specified CSV structures are not the same as those in AQM. Use is virtually the same, though.
+* Lists are space-separated
+* Truthy values are in Fortran syntax (i.e., ".false.")
+
+Examples of existing management:
+* weather-model RT maintains several files for the specific tests in the suite.
+* global_workflow keeps copies of the files from the RT (maybe a subset?). All are linked at run time.
+* Not used in SRW and HAFS
+
+Recommendation for unified management: Use YAML as a dictable and let a tool do the formatting. Use "base" from RT suite.
+
+## MOM6 Parameter Files
+MOM6 is the [Modular Ocean Model](https://www.gfdl.noaa.gov/mom-ocean-model/). It's run-time parameters are set via Fortran namelist and MOM6 Parameter Files. These files should be able to be parsed by Python's configparse as they appear to be compatible with INI format (none of those in the UFS repos need  to use the override syntax below). Here is the relevant format information from the [MOM6 RTD](https://mom6.readthedocs.io/en/main/api/generated/pages/Runtime_Parameter_System.html) page.
+> The general syntax for an entry in a MOM6 parameter file is
+>
+> ```         [!]#[override]  PARAMETER_NAME  =  value[,value][...][!comments]```
+>
+> Parameter names must be constructed from the characters [A-Za-z0-9_] and by soft convention are upper case. The ! character is a remark or comment indicator; all subsequent text on that line is ignored.
+>
+> Parameters that are not specified in the parameter files may assume a default value. It is not an error to specify a parameter more than once with the same value. It is an error to specify different values.
+>
+> The keyword #override indicates that this parameter specification takes precedence over other specifications. It is an error to have two #override specifications for a single parameter with the same values. It is an error to have two #override statements with different values.
+
+Examples of existing management:
+* weather-model RT manages 4 versions as templates, each filled in with the atparse. It also has an "override" file that allows the specification of 2 additional #override  parameters. (Could be managed without that)
+* global_workflow manages 3 versions as templates, each filled in with the atparse
+* Not used in SRW and HAFS
+
+Recommendation for unified management: Use YAML as a dictable and let a tool do the formatting. Use "base" from RT suite. Possibly just stick with templating, but via Jinja if that's sufficient.
+
+## Fortran Namelists
+For UFS enabled with inline UPP, two namelists are managed for the model: input.nml for model specifics, and post_itag for the UPP settings. Fortran namelists are dictable with the Python 3rd party library f90nml. 
+
+Examples of existing management:
+* SRW maintains a base namelist and a YAML configuration file that overrides that base namelist based on CCPP suite settings. The namelist is generated at configuration time.
+* global_workflow holds the template in a bash file and fills it in with bash variables at run time.
+* HAFS has templates specific to their use cases (global nest or regional, nested or not), and uses atparse to template fields to be changed.
+* weather-model RT maintains several files for the specific tests in the suite and uses atparse to fill in specific variables.
+
+Recommendation for unified management: Use base namelists from the regression test suites and YAML files to update settings in the Apps.
+
+## model_configure
+The model_configure file is described [here](https://ufs-weather-model.readthedocs.io/en/ufs-v1.0.0/InputsOutputs.html#model-configure-file). It is mostly YAML compliant. Its truthy values are in Fortran syntax ( i.e., .false.). 
+
+Examples of existing management:
+* SRW maintains a Jinja2 template filled in at run time.
+* global_workflow holds the templates in bash files (separate for DATM and FV3) and fills it in with bash variables at run time.
+* HAFS has templates specific to their use cases (global nest or regional), and uses atparse to template fields to be changed. 
+* weather-model RT maintains several files for the specific tests in the suite and uses atparse to fill in specific variables.
+
+Recommendation for unified management: Use base YAML from the regression test suites and YAML files to update settings in the Apps. Use Jinja2 templates for the management in RT.
+
+### HAFS special-use 
+HAFS model_configure files are currently non-YAML compliant. They include sections that specify various output grids in a format like <output_grid_02> . This section format is luckily easily modified in the model Fortran code. It's specified with ESMF Config open and close labels like this in FV3/io/module_wrt_grid_comp.F90:
+```
+write(cf_open,'("<output_grid_",I2.2,">")') n 
+write(cf_close,'("</output_grid_",I2.2,">")') n 
+```
+
+Those two lines could likely become YAML compliant by specifying the tags as as output_grid_02:  and indenting the section below it, then the close label could be a comment. This is all untested conjecture leveraging on NEMS configure being okay with leading space and the use of a leading # , but perhaps only a small effort is required to change the HAFS model_configure sections from this:
+```
+<output_grid_02>
+output_grid: @[OUTPUT_GRID_2]
+imo: @[IMO_2]
+jmo: @[JMO_2]
+....
+dy: @[DY_2]
+</output_grid_02>
+```
+to this YAML-compliant version:
+```
+output_grid_02:
+  output_grid: @[OUTPUT_GRID_2]
+  imo: @[IMO_2]
+  jmo: @[JMO_2]
+  ....
+  dy: @[DY_2]
+#output_grid_02
+```
+
+## nems_configure
+Some information on using NEMS Configure files to specify coupling and information exchange is [here](https://noaa-emc.github.io/NEMS_doc/configuring.html). These files are not similar to any other formatting language discussed here, or other standard formats. In the workflows that use them, they are typically templates filled in at run time and several of them are needed depending on the coupling configuration an experiment wishes to run.
+
+Examples of existing management:
+* SRW does not use the NEMS coupling mechanism and links in a simple file at run time.
+* HAFS maintains 3 templates for regional and 1 for global nest that are updated at run time using sed  
+* global_workflow maintains many templates updated at run time using atparse.
+* weather-model RT maintains many templates for various test cases and uses atparse to update them all (including HAFS-specific ones)
+
+Recommendation for unified management: Use Jinja2 as the common templating language.
+
+## params_grib2_table
+A CSV file that specifies the parameter information for grib2 fields in UPP. Used with inline UPP. 
+It is unclear how this file is managed in the Apps. It is kept as a single data file in the weather model RT. 
+
+## Wave Watch III Configuration File
+A unique format specifically designed for WW3 that seems to be a mix of key/value pairs and CSV formatting.
+
+Examples of existing management:
+* weather-model RT maintains a few templates for various test cases and uses atparse to update them
+
+Recommendation for unified management: Use Jinja2 as the common templating language.
