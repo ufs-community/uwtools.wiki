@@ -3,6 +3,6 @@
 * [Component Configuration Management - UFS Weather Model](https://github.com/ufs-community/workflow-tools/wiki/Component-Configuration-Management---UFS-Weather-Model)
   * [Configuration Class Tech Design Documents](https://github.com/ufs-community/workflow-tools/wiki/Configuration-Class-Tech-Design-Doc-(TDD))
   * [Stage 1: Template Tool](https://github.com/ufs-community/workflow-tools/wiki/Stage-1:-Template-Tool) 
-  * Stage 2 
+  * [Stage 2: Handling Dictable Config Files](https://github.com/ufs-community/workflow-tools/wiki/Stage-2:-Handling-Dictable-Config-Files) 
 
 ## [Project Charter](https://github.com/ufs-community/workflow-tools/wiki/Project-Charter)
