@@ -114,7 +114,7 @@ Examples of existing management:
 Recommendation for unified management: Use base namelists from the regression test suites and YAML files to update settings in the Apps.
 
 ## model_configure
-The model_configure file is described [here](https://ufs-weather-model.readthedocs.io/en/ufs-v1.0.0/InputsOutputs.html#model-configure-file). It is mostly YAML compliant. Its truthy values are in Fortran syntax ( i.e., .false.). 
+The model_configure file is described [here](https://ufs-weather-model.readthedocs.io/en/ufs-v1.0.0/InputsOutputs.html#model-configure-file). It is mostly YAML compliant. Its truthy values are in Fortran syntax ( i.e., .false.). Also, it supports space-separated lists, which needs some pre-processing (see example below).
 
 Examples of existing management:
 * SRW maintains a Jinja2 template filled in at run time.
@@ -124,6 +124,32 @@ Examples of existing management:
 
 Recommendation for unified management: Use base YAML from the regression test suites and YAML files to update settings in the Apps. Use Jinja2 templates for the management in RT.
 
+### Parsing space-delimted lists with pyyaml.
+
+It seems that pyyaml has a function, `add_implicit_resolver` that adds an implicit tag resolver for plain scalars. This is one potential that given enough effort and trial and error, we could potentially make use of for parsing the space-separated list.
+
+A brute force, clunky workaround involves pre- and post-processing these types of files to allow parsing the list. Here's a _very_ basic example of how we might accomplish such a task that we might wrap into the Config subclasses.
+
+```
+pattern = re.compile("(?<=')[^']+(?=')")
+
+mc = "model_configure"
+with open(mc, 'r') as config_path:
+    yaml_lines = config_path.readlines()
+
+for i, l in enumerate(yaml_lines):
+    value = l.split(':', maxsplit=1)
+    if len(value) > 1 and re.findall(pattern, value[-1]):
+        items = [s for s in re.findall(pattern, value[-1]) if s != ' ']
+        if len(items) > 1:
+            yaml_lines[i] = f'{value[0]}: {", ".join(items)}'
+            print(yaml_lines[i])
+
+
+cfg = yaml.load('\n'.join(yaml_lines), Loader=yaml.SafeLoader)
+```
+
+
 ### HAFS special-use 
 HAFS model_configure files are currently non-YAML compliant. They include sections that specify various output grids in a format like <output_grid_02> . This section format is luckily easily modified in the model Fortran code. It's specified with ESMF Config open and close labels like this in FV3/io/module_wrt_grid_comp.F90:
 ```
@@ -131,7 +157,7 @@ write(cf_open,'("<output_grid_",I2.2,">")') n
 write(cf_close,'("</output_grid_",I2.2,">")') n 
 ```
 
-Those two lines could likely become YAML compliant by specifying the tags as as output_grid_02:  and indenting the section below it, then the close label could be a comment. This is all untested conjecture leveraging on NEMS configure being okay with leading space and the use of a leading # , but perhaps only a small effort is required to change the HAFS model_configure sections from this:
+Those two lines could likely become YAML compliant by specifying the tags as as `output_grid_02:` and indenting the section below it, then the close label could be an additional `end_output_grid_02:` entry without content. The HAFS model_configure sections would change from this:
 ```
 <output_grid_02>
 output_grid: @[OUTPUT_GRID_2]
@@ -140,6 +166,9 @@ jmo: @[JMO_2]
 ....
 dy: @[DY_2]
 </output_grid_02>
+<output_grid_03>
+....
+</output_grid_03>
 ```
 to this YAML-compliant version:
 ```
@@ -149,7 +178,18 @@ output_grid_02:
   jmo: @[JMO_2]
   ....
   dy: @[DY_2]
-#output_grid_02
+end_output_grid_02:
+output_grid_03:
+  ....
+end_output_grid_03:
+```
+
+This has now been tested with the regression test suite, and would require the following changes in the model:
+```
+-          write(cf_open,'("<output_grid_",I2.2,">")') n
+-          write(cf_close,'("</output_grid_",I2.2,">")') n
++          write(cf_open,'("output_grid_",I2.2,":")') n
++          write(cf_close,'("end_output_grid_",I2.2,":")') n
 ```
 
 ## nems_configure
