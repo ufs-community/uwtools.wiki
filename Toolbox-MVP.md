@@ -86,7 +86,7 @@ The tools that follow this design will attempt to standardize the command line a
 * -h, help
 
 ## Goals and Milestones
-### PI 6 (Mid Sep - Mid Nov 2023)
+### PI 6 (Mid Sep - Mid Nov 2022)
 * Complete development on Stage II model configuration management tool
 * Add UI to batch job card creator and file mover
 * Complete development for file mover classes to include interfaces for URL, S3 buckets, and HPSS
