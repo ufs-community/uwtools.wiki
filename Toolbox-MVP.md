@@ -98,3 +98,6 @@ The tools that follow this design will attempt to standardize the command line a
 * Begin work on workflow definition creation
 * Release tools for model configuration management, file mover, and batch job creator
 * Incorporate tools into UFS Weather Model and Short Range Weather App
+
+## Discussion and Feedback
+Discussion and feedback pages for the wiki can be found [here](https://github.com/ufs-community/workflow-tools/discussions/categories/wiki).
