@@ -133,5 +133,6 @@ The  User can set a "compare" flag if they only need to compare two input dicta
 
 The name of the tool can be set_config.py or something like it.
 
-
+##
+[Stage 2 Discussion Page](https://github.com/ufs-community/workflow-tools/discussions/147)
 
