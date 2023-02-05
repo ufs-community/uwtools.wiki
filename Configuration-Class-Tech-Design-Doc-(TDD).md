@@ -117,3 +117,5 @@ dump_file(output_path)
 
 ## Usage Examples
 The caller will need to know which type of config file it has before starting creating a Config object so that it can create the correct one.
+##
+[Configuration Class TDD Discussion Page](https://github.com/ufs-community/workflow-tools/discussions/145)
