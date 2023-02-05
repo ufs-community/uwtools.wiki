@@ -214,3 +214,6 @@ Examples of existing management:
 * weather-model RT maintains a few templates for various test cases and uses atparse to update them
 
 Recommendation for unified management: Use Jinja2 as the common templating language.
+
+##
+[UFS Weather Model Configuration File Types Discussion Page](https://github.com/ufs-community/workflow-tools/discussions/148)
