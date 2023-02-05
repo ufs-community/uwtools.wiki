@@ -79,3 +79,5 @@ In addition, the tool will provide some helpful user features for running in a s
 * Dry-run (--dry-run) will render the template and print the result to the screen, and tell the user where the output file would be placed, but will not write a file.
 * Values-needed (--values-needed) will generate a list of values required by the provided template.
 
+##
+[Stage 1 Discussion Page](https://github.com/ufs-community/workflow-tools/discussions/146)
