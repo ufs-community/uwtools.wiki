@@ -98,3 +98,5 @@ Given that one of these two methods could be viable in terms of defining the rul
 ## Outstanding Concerns and Questions
 If we template everything in the configuration of an experiment, that just kicks the can to a different type of file where we keep the information about parameters that define an experiment.
 Where and how do we manage the sections of the configure files certain subsets of users care about. For example, settings for HAFS that enable multiple moving nests are not necessary to the generation of configuration files for Global or SRW workflows.
+
+[Component Configuration Management UFS Weather Model Discussion Page](https://github.com/ufs-community/workflow-tools/discussions/144)
