@@ -166,6 +166,9 @@ Perhaps the user didn't run rocotorun with the appropriate verbosity to see what
 In fact, many of the configuration settings of any object in the workflow can be interrogated in much the same way, including re-running in an interactive session on a compute node.
 
 
+## Discussion and Feedback
+Discussion and feedback pages for the wiki can be found [here](https://github.com/ufs-community/workflow-tools/discussions/157)
+
 ## Further Reading
 
 https://martinfowler.com/articles/patterns-legacy-displacement/
