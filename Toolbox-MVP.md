@@ -84,6 +84,7 @@ The tools that follow this design will attempt to standardize the command line a
 * --dry-run to write the result to standard out. do not write to output
 * config.[key]=value positional arguments to specify command-line arguments that should be wrapped into the Configuration Object
 * -h, help
+* -values_needed to write to standard output which keys have completed values, which keys have unfilled jinja2 templates, and which keys are set to empty
 
 ## Goals and Milestones
 ### PI 6 (Mid Sep - Mid Nov 2022)
