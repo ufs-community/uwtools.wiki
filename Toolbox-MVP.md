@@ -85,6 +85,9 @@ The tools that follow this design will attempt to standardize the command line a
 * config.[key]=value positional arguments to specify command-line arguments that should be wrapped into the Configuration Object
 * -h, help
 * -values_needed to write to standard output which keys have completed values, which keys have unfilled jinja2 templates, and which keys are set to empty
+* --input_file_type to convert the given input file to provided type. Accepts YAML, INI, or F90. 
+* --config_file_type to convert the given config file to provided type. Accepts YAML, INI, or F90. 
+* --output_file_type to convert the given output file to provided type. Accepts YAML, INI, or F90. 
 
 ## Goals and Milestones
 ### PI 6 (Mid Sep - Mid Nov 2022)
