@@ -6,5 +6,5 @@
   * [Stage 2: Handling Dictable Config Files](https://github.com/ufs-community/workflow-tools/wiki/Stage-2:-Handling-Dictable-Config-Files) 
   * [UFS Weather Model Configuration File Types](https://github.com/ufs-community/workflow-tools/wiki/UFS-Weather-Model-Configuration-File-Types)
 * [Applying the Strangler Fig Pattern to UFS Apps](https://github.com/ufs-community/workflow-tools/wiki/Migrating-Production-Workflows-to-the-Unified-Workflow-using-the-Strangler-Fig-Pattern)
-
+* [Implementation of a Service Oriented Architecture Façade](https://github.com/ufs-community/workflow-tools/wiki/Implementation-of-a-Service-Oriented-Architecture-Fa%C3%A7ade)
 ## [Project Charter](https://github.com/ufs-community/workflow-tools/wiki/Project-Charter)
