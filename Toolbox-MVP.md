@@ -88,6 +88,8 @@ The tools that follow this design will attempt to standardize the command line a
 * --input_file_type to convert the given input file to provided type. Accepts YAML, INI, or F90. 
 * --config_file_type to convert the given config file to provided type. Accepts YAML, INI, or F90. 
 * --output_file_type to convert the given output file to provided type. Accepts YAML, INI, or F90. 
+* -q, --quiet to prevent logging messages from printing out. 
+* -v, --verbose to print all logging messages. 
 
 ## Goals and Milestones
 ### PI 6 (Mid Sep - Mid Nov 2022)
