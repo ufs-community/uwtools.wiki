@@ -33,6 +33,10 @@ Coming Soon!
 
 ## Developer Support
 
+### Contributor's Guide
+
+Developers should view the `workflow-tools [Contributor's Guide](https://unified-workflow.readthedocs.io/en/latest/Contributors_Guide/index.html) for information on how to contribute to the repository. 
+
 ### Questions
 Users can get expert help through the [GitHub Discussions](https://github.com/ufs-community/workflow-tools/discussions/categories/q-a) forum.
 
