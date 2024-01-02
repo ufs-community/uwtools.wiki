@@ -6,10 +6,10 @@ The Unified Workflow Team is creating a toolbox of standalone tools that can be 
 * UW Team
 
 ## The UW Tools
-The tools that the UW Team plans to prioritize aim to simplify and unify the approach to the general problems (listed below) faced by users of NWP systems. Here are a few of high-level requirements of such a tool box.
+The tools that the UW Team plans to prioritize aim to simplify and unify the approach to the general problems (listed below) faced by users of NWP systems. Here are a few high-level requirements of such a tool box.
 
 ### Requirements
-General requirements for all tool are as follows. Specific requirements for each tool are specified in the next section.
+General requirements for all tools are as follows. Specific requirements for each tool are specified in the next section.
 
 * Each tool has its own user interface.
 * Each tool follows Python standards and design best practices for object-oriented coding. This includes, but is not limited to
