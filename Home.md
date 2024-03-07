@@ -1,4 +1,4 @@
-# Welcome to the `workflow-tools` Wiki!
+# Welcome to the `uwtools` Wiki!
 
 ## Getting Started
 View the repository's [README.md](https://github.com/ufs-community/workflow-tools/blob/develop/README.md) file for a brief overview of UW tools installation. 
@@ -10,4 +10,4 @@ The [Documentation and User Support](https://github.com/ufs-community/workflow-t
 The [Developer Information](https://github.com/ufs-community/workflow-tools/wiki/Developer-Information) page includes information on the repository structure, developer support, and (coming soon!) testing.
 
 ## Releases
-The latest release of the Unified Workflow tools is v1.0.0. See the [Releases](https://github.com/ufs-community/workflow-tools/releases) page for more information on releases.
+The latest release of the Unified Workflow tools is v2.0.1. See the [Releases](https://github.com/ufs-community/workflow-tools/releases) page for more information on releases.
