@@ -1,7 +1,7 @@
 ## Documentation and User Support
 
 ### Documentation
-The [Unified Workflow User's Guide](https://unified-workflow.readthedocs.io/en/latest/) has the most comprehensive information on the Unified Workflow toolkit. Users may need different versions of the User's Guide depending on their goals:
+The [Unified Workflow User's Guide](https://uwtools.readthedocs.io/en/main/) has the most comprehensive information on the Unified Workflow toolkit. Users may need different versions of the User's Guide depending on their goals:
 
 | Version | Description |
 | :---    | :--- |
