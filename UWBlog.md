@@ -13,3 +13,5 @@ In PI 12, we are excited to build the relationships between drivers that we ofte
 In addition, we are committing to blogging (like this) more frequently and producing a video demonstration of how to use the drivers. We are also working with CU Boulder’s Computer Science Post-Baccalaureate Program to bring on a Summer student who will create a Binder-hosted, interactive Jupyter Notebook of examples in our repository.
 
 Please don’t hesitate to contact us with any questions or comments about our plans or tools. We regularly monitor GitHub Discussions and Issues and want to work closely with our early adopters so we can make the best tools possible.
+
+Christina Holt, Apr 22, 2024
