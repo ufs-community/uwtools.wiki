@@ -10,7 +10,7 @@ The [Documentation and User Support](https://github.com/ufs-community/workflow-t
 The [Developer Information](https://github.com/ufs-community/workflow-tools/wiki/Developer-Information) page includes information on the repository structure, developer support, and (coming soon!) testing.
 
 ## Releases
-The latest release of the Unified Workflow tools is v2.1.1. See the [Releases](https://github.com/ufs-community/workflow-tools/releases) page for more information on releases.
+The latest release of the Unified Workflow tools is v2.2.0. See the [Releases](https://github.com/ufs-community/workflow-tools/releases) page for more information on releases.
 
 ## Latest Team News
 Check out our [UFS UW Team Blog](https://github.com/ufs-community/uwtools/wiki/UWBlog).
