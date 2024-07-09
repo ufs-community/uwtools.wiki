@@ -12,5 +12,5 @@ The [Developer Information](https://github.com/ufs-community/workflow-tools/wiki
 ## Releases
 The latest release of the Unified Workflow tools is v2.2.0. See the [Releases](https://github.com/ufs-community/workflow-tools/releases) page for more information on releases.
 
-## Latest Team News
+## Team Blog
 Check out our [UFS UW Team Blog](https://github.com/ufs-community/uwtools/wiki/UWBlog).
