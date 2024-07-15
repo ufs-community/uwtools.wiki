@@ -1,6 +1,3 @@
-## UFS UW Team Blog
-* **2024-06-10** [What Is UW Anyway?](https://github.com/ufs-community/uwtools/wiki/What-Is-UW-Anyway%3F)
-* **2024-04-22** [Welcome to Our Blog](https://github.com/ufs-community/workflow-tools/wiki/UWBlog)
 ## Planning Documents
 * [Toolbox MVP](https://github.com/ufs-community/workflow-tools/wiki/Toolbox-MVP)
 * [Component Configuration Management - UFS Weather Model](https://github.com/ufs-community/workflow-tools/wiki/Component-Configuration-Management---UFS-Weather-Model)
