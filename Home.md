@@ -10,7 +10,7 @@ The [Documentation and User Support](https://github.com/ufs-community/uwtools/wi
 The [Developer Information](https://github.com/ufs-community/uwtools/wiki/Developer-Information) page includes information on the repository structure, developer support, and (coming soon!) testing.
 
 ## Releases
-The latest release of the Unified Workflow tools is v2.20.0. See the [Releases](https://github.com/ufs-community/workflow-tools/releases) page for more information on releases.
+The latest release of the Unified Workflow tools is v2.19.0. See the [Releases](https://github.com/ufs-community/workflow-tools/releases) page for more information on releases.
 
 ## Demo Videos
 Our video demos are available at https://epic.noaa.gov/tutorials/ under the Unified Workflow section. 
